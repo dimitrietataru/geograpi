@@ -17,11 +17,13 @@ public static class DependencyInjection
     {
         services.AddScoped<IContinentService, ContinentService>();
         services.AddScoped<ICountryService, CountryService>();
+        services.AddScoped<ICityService, CityService>();
     }
 
     private static void AddValidators(this IServiceCollection services)
     {
         services.AddTransient<IValidator<ContinentModel>, ContinentModelValidator>();
         services.AddTransient<IValidator<CountryModel>, CountryModelValidator>();
+        services.AddTransient<IValidator<CityModel>, CityModelValidator>();
     }
 }

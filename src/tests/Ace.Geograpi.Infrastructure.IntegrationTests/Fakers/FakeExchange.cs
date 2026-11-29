@@ -109,4 +109,44 @@ public sealed class FakeExchange : AbstractDataFaker<FakeExchange>
                 dto => dto.CenterLng,
                 f => f.Random.Decimal(min: -180, max: 180))
             .StrictMode(ensureRulesForAllProperties: true);
+
+    private Faker<CityExchangeDto> FakeCityExchangeDto =>
+        new Faker<CityExchangeDto>(locale: LocaleCode)
+            .RuleFor(
+                dto => dto.RowNumber,
+                f => f.Random.Int(min: 1, max: 100))
+            .RuleFor(
+                dto => dto.CountryCode,
+                f => f.Random.String2(length: 2))
+            .RuleFor(
+                dto => dto.Code,
+                f => f.Random.String2(length: 5))
+            .RuleFor(
+                dto => dto.Name,
+                f => f.Random.String2(length: 10))
+            .RuleFor(
+                dto => dto.NameLocal,
+                f => f.Random.String2(length: 10))
+            .RuleFor(
+                dto => dto.Population,
+                f => f.Random.Int(min: 1_000, max: 40_000_000))
+            .RuleFor(
+                dto => dto.GoogleId,
+                f => f.Random.String2(length: 32))
+            .RuleFor(
+                dto => dto.PointLat,
+                f => f.Random.Decimal(min: -90, max: 90))
+            .RuleFor(
+                dto => dto.PointLng,
+                f => f.Random.Decimal(min: -180, max: 180))
+            .RuleFor(
+                dto => dto.IsCapital,
+                f => f.Random.Bool())
+            .RuleFor(
+                dto => dto.IsCapitalAlt,
+                (f, dto) => !dto.IsCapital && f.Random.Bool())
+            .RuleFor(
+                dto => dto.IsRegionCapital,
+                f => f.Random.Bool())
+            .StrictMode(ensureRulesForAllProperties: true);
 }

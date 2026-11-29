@@ -26,4 +26,5 @@ public sealed class CountryEntity : AceEntity<int>
     public decimal CenterLng { get; set; }
 
     public ContinentEntity Continent { get; set; } = default!;
+    public IEnumerable<CityEntity> Cities { get; set; } = new HashSet<CityEntity>();
 }

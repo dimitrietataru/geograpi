@@ -15,6 +15,7 @@ internal sealed class ExcelConverter : AceExcelConverter
         {
             [typeof(ContinentExchangeDto)] = ContinentExchangeExcelMap.Instance,
             [typeof(CountryExchangeDto)] = CountryExchangeExcelMap.Instance,
+            [typeof(CityExchangeDto)] = CityExchangeExcelMap.Instance,
         };
     }
 

@@ -47,32 +47,34 @@ public sealed class CountryModel : AceModel<int>
     public string GoogleId { get; set; } = default!;
 
     /// <summary>
-    /// Northern Boundary (Latitude)
+    /// Northern Boundary (Latitude).
     /// </summary>
     public decimal BoundaryN { get; set; }
 
     /// <summary>
-    /// Southern Boundary (Latitude)
+    /// Southern Boundary (Latitude).
     /// </summary>
     public decimal BoundaryS { get; set; }
 
     /// <summary>
-    /// Eastern Boundary (Longitude)
+    /// Eastern Boundary (Longitude).
     /// </summary>
     public decimal BoundaryE { get; set; }
 
     /// <summary>
-    /// Western Boundary (Longitude)
+    /// Western Boundary (Longitude).
     /// </summary>
     public decimal BoundaryW { get; set; }
 
     /// <summary>
-    /// Center Point Latitude
+    /// Center Point Latitude.
     /// </summary>
     public decimal CenterLat { get; set; }
 
     /// <summary>
-    /// Center Point Longitude
+    /// Center Point Longitude.
     /// </summary>
     public decimal CenterLng { get; set; }
+
+    public IEnumerable<CityModel> Cities { get; set; } = new HashSet<CityModel>();
 }

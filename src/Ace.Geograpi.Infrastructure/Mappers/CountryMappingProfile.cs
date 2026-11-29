@@ -50,7 +50,10 @@ public sealed class CountryMappingProfile : TwoWayProfile<CountryEntity, Country
                 options => options.MapFrom(entity => entity.CenterLat))
             .ForMember(
                 model => model.CenterLng,
-                options => options.MapFrom(entity => entity.CenterLng));
+                options => options.MapFrom(entity => entity.CenterLng))
+            .ForMember(
+                model => model.Cities,
+                options => options.Ignore());
     }
 
     public sealed override void ConfigureRightToLeftMapping()
@@ -99,6 +102,9 @@ public sealed class CountryMappingProfile : TwoWayProfile<CountryEntity, Country
             .ForMember(
                 entity => entity.CenterLng,
                 options => options.MapFrom(model => model.CenterLng))
+            .ForMember(
+                entity => entity.Cities,
+                options => options.Ignore())
             .ForMember(
                 entity => entity.Continent,
                 options => options.Ignore());

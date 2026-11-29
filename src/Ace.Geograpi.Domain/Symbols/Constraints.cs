@@ -11,4 +11,9 @@ public static class Constraints
     public const int CountryNameMaxLength = 100;
     public const int CountryNameOfficialMaxLength = 100;
     public const int CountryGoogleIdMaxLength = 100;
+
+    public const int CityCodeMaxLength = 5;
+    public const int CityNameMaxLength = 200;
+    public const int CityNameLocalMaxLength = 200;
+    public const int CityGoogleIdMaxLength = 100;
 }

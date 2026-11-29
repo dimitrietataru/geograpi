@@ -15,7 +15,8 @@ internal sealed class CsvConverter : AceCsvConverter
         mappings = new Dictionary<Type, Type>
         {
             [typeof(ContinentExchangeDto)] = typeof(ContinentExchangeCsvMap),
-            [typeof(CountryExchangeDto)] = typeof(CountryExchangeCsvMap)
+            [typeof(CountryExchangeDto)] = typeof(CountryExchangeCsvMap),
+            [typeof(CityExchangeDto)] = typeof(CityExchangeCsvMap)
         };
 
         configuration = new CsvConfiguration(CultureInfo.InvariantCulture)

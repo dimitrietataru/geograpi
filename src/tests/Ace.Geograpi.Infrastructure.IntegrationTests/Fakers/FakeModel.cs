@@ -1,5 +1,6 @@
 using Ace.CSharp.DataFaker;
 using Ace.Geograpi.Domain.Models;
+using Ace.Geograpi.Domain.Symbols;
 using Ace.Geograpi.Domain.Symbols.Data;
 using Ace.Geograpi.Infrastructure.IntegrationTests.Fakers.Extensions;
 
@@ -103,5 +104,44 @@ internal sealed class FakeModel : AbstractDataFaker<FakeModel>
             .RuleFor(
                 country => country.CenterLng,
                 f => f.Random.Decimal(min: -180, max: 180))
+            .StrictMode(ensureRulesForAllProperties: false);
+
+    private Faker<CityModel> FakeCityModel =>
+        new Faker<CityModel>(locale: LocaleCode)
+            .ConfigureCrudModelId()
+            .ConfigureAceModel()
+            .RuleFor(
+                city => city.CountryId,
+                f => f.Random.Int(min: 1))
+            .RuleFor(
+                city => city.Code,
+                f => f.Random.String2(length: 5))
+            .RuleFor(
+                city => city.Name,
+                f => f.Random.String2(length: 10))
+            .RuleFor(
+                city => city.NameLocal,
+                f => f.Random.String2(length: 10))
+            .RuleFor(
+                city => city.Population,
+                f => f.Random.Int(min: 1_000, max: 40_000_000))
+            .RuleFor(
+                city => city.GoogleId,
+                f => f.Random.String2(length: 32))
+            .RuleFor(
+                city => city.PointLat,
+                f => f.Random.Decimal(min: -90, max: 90))
+            .RuleFor(
+                city => city.PointLng,
+                f => f.Random.Decimal(min: -180, max: 180))
+            .RuleFor(
+                city => city.Type,
+                f => f.PickRandom(
+                    CityTypes.None,
+                    CityTypes.Capital,
+                    CityTypes.CapitalAlt,
+                    CityTypes.RegionCapital,
+                    CityTypes.Capital | CityTypes.RegionCapital,
+                    CityTypes.CapitalAlt | CityTypes.RegionCapital))
             .StrictMode(ensureRulesForAllProperties: false);
 }

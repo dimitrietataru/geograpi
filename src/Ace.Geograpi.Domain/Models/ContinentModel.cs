@@ -22,32 +22,32 @@ public sealed class ContinentModel : AceModel<int>
     public string GoogleId { get; set; } = default!;
 
     /// <summary>
-    /// Northern Boundary (Latitude)
+    /// Northern Boundary (Latitude).
     /// </summary>
     public decimal BoundaryN { get; set; }
 
     /// <summary>
-    /// Southern Boundary (Latitude)
+    /// Southern Boundary (Latitude).
     /// </summary>
     public decimal BoundaryS { get; set; }
 
     /// <summary>
-    /// Eastern Boundary (Longiture)
+    /// Eastern Boundary (Longitude).
     /// </summary>
     public decimal BoundaryE { get; set; }
 
     /// <summary>
-    /// Western Boundary (Longiture)
+    /// Western Boundary (Longitude).
     /// </summary>
     public decimal BoundaryW { get; set; }
 
     /// <summary>
-    /// Center Point Latitude
+    /// Center Point Latitude.
     /// </summary>
     public decimal CenterLat { get; set; }
 
     /// <summary>
-    /// Center Point Longitude
+    /// Center Point Longitude.
     /// </summary>
     public decimal CenterLng { get; set; }
 

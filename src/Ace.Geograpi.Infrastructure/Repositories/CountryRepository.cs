@@ -100,7 +100,7 @@ internal sealed class CountryRepository
     public sealed override async Task<ImportResponse> ImportAsync(
         ICollection<CountryExchangeDto> records, CancellationToken cancellation = default)
     {
-        var continentCodes = records.OrderBy(c => c.ContinentCode).Select(c => c.ContinentCode).ToHashSet(StringComparer.Ordinal);
+        var continentCodes = records.Select(c => c.ContinentCode).Where(code => !string.IsNullOrWhiteSpace(code)).ToHashSet(StringComparer.Ordinal);
         var dbContinentsByCode = await DbContext
             .Continents
             .AsNoTracking()
