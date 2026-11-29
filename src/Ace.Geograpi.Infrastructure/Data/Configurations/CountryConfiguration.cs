@@ -1,5 +1,4 @@
 using Ace.Geograpi.Domain.Symbols;
-using Ace.Geograpi.Infrastructure.Data.Configurations.Seed;
 using Ace.Geograpi.Infrastructure.Data.Configurations.Symbols;
 using Ace.Geograpi.Infrastructure.Data.Entities;
 using CatNip.Infrastructure.Data.Configurations;
@@ -12,7 +11,6 @@ internal sealed class CountryConfiguration : AceEntityConfiguration<CountryEntit
 
     protected sealed override string TableName => TableNames.Country;
     protected sealed override string? TableSchema => TableSchemas.Default;
-    protected sealed override IEnumerable<CountryEntity> Seed => CountryData.Seed;
 
     protected sealed override void ConfigureKeys(EntityTypeBuilder<CountryEntity> builder)
     {
@@ -40,14 +38,12 @@ internal sealed class CountryConfiguration : AceEntityConfiguration<CountryEntit
         builder
             .Property(c => c.Code)
             .IsRequired()
-            .HasMaxLength(Constraints.CountryCodeMaxLength)
-            .HasDefaultValue(string.Empty);
+            .HasMaxLength(Constraints.CountryCodeMaxLength);
 
         builder
             .Property(c => c.CodeA3)
             .IsRequired()
-            .HasMaxLength(Constraints.CountryCodeA3MaxLength)
-            .HasDefaultValue(string.Empty);
+            .HasMaxLength(Constraints.CountryCodeA3MaxLength);
 
         builder
             .Property(c => c.Name)
@@ -57,8 +53,7 @@ internal sealed class CountryConfiguration : AceEntityConfiguration<CountryEntit
         builder
             .Property(c => c.NameOfficial)
             .IsRequired()
-            .HasMaxLength(Constraints.CountryNameOfficialMaxLength)
-            .HasDefaultValue(string.Empty);
+            .HasMaxLength(Constraints.CountryNameOfficialMaxLength);
 
         builder
             .Property(c => c.Area)

@@ -1,5 +1,4 @@
 using Ace.Geograpi.Domain.Symbols;
-using Ace.Geograpi.Infrastructure.Data.Configurations.Seed;
 using Ace.Geograpi.Infrastructure.Data.Configurations.Symbols;
 using Ace.Geograpi.Infrastructure.Data.Entities;
 using CatNip.Infrastructure.Data.Configurations;
@@ -12,7 +11,6 @@ internal sealed class ContinentConfiguration : AceEntityConfiguration<ContinentE
 
     protected sealed override string TableName => TableNames.Continent;
     protected sealed override string? TableSchema => TableSchemas.Default;
-    protected sealed override IEnumerable<ContinentEntity> Seed => ContinentData.Seed;
 
     protected sealed override void ConfigureColumns(EntityTypeBuilder<ContinentEntity> builder)
     {
