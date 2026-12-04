@@ -16,7 +16,7 @@ partial class GeograpiDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261129050613_Initial";
+    public override string LastMigrationId => "20261204051411_Regions";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -74,10 +74,8 @@ partial class GeograpiDbContextModelSnapshot : ModelSnapshot
 
                 b.Property<string>("NameLocal")
                     .IsRequired()
-                    .ValueGeneratedOnAdd()
                     .HasMaxLength(200)
-                    .HasColumnType("character varying(200)")
-                    .HasDefaultValue("");
+                    .HasColumnType("character varying(200)");
 
                 b.Property<decimal>("PointLat")
                     .ValueGeneratedOnAdd()
@@ -322,6 +320,111 @@ partial class GeograpiDbContextModelSnapshot : ModelSnapshot
                 b.ToTable("countries", "public");
             });
 
+        modelBuilder.Entity("Ace.Geograpi.Infrastructure.Data.Entities.RegionEntity", b =>
+            {
+                var id = b.Property<int>("Id")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("integer");
+
+                NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(id);
+
+                b.Property<double>("Area")
+                    .ValueGeneratedOnAdd()
+                    .HasPrecision(10, 2)
+                    .HasColumnType("double precision")
+                    .HasDefaultValue(0.0);
+
+                b.Property<int?>("CapitalCityId")
+                    .HasColumnType("integer");
+
+                b.Property<string>("Code")
+                    .IsRequired()
+                    .HasMaxLength(10)
+                    .HasColumnType("character varying(10)");
+
+                b.Property<string>("CodeShort")
+                    .IsRequired()
+                    .HasMaxLength(10)
+                    .HasColumnType("character varying(10)");
+
+                b.Property<int>("CountryId")
+                    .HasColumnType("integer");
+
+                b.Property<DateTimeOffset?>("CreatedAt")
+                    .HasColumnType("timestamp with time zone");
+
+                b.Property<int>("CreatedBy")
+                    .HasColumnType("integer");
+
+                b.Property<DateTimeOffset?>("DeletedAt")
+                    .HasColumnType("timestamp with time zone");
+
+                b.Property<int>("DeletedBy")
+                    .HasColumnType("integer");
+
+                b.Property<string>("GoogleId")
+                    .IsRequired()
+                    .ValueGeneratedOnAdd()
+                    .HasMaxLength(100)
+                    .HasColumnType("character varying(100)")
+                    .HasDefaultValue("");
+
+                b.Property<bool>("IsDeleted")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("boolean")
+                    .HasDefaultValue(false);
+
+                b.Property<string>("Name")
+                    .IsRequired()
+                    .HasMaxLength(200)
+                    .HasColumnType("character varying(200)");
+
+                b.Property<string>("NameLocal")
+                    .IsRequired()
+                    .HasMaxLength(200)
+                    .HasColumnType("character varying(200)");
+
+                b.Property<string>("NameLong")
+                    .IsRequired()
+                    .HasMaxLength(200)
+                    .HasColumnType("character varying(200)");
+
+                b.Property<decimal>("PointLat")
+                    .ValueGeneratedOnAdd()
+                    .HasPrecision(11, 8)
+                    .HasColumnType("numeric(11,8)")
+                    .HasDefaultValue(0m);
+
+                b.Property<decimal>("PointLng")
+                    .ValueGeneratedOnAdd()
+                    .HasPrecision(11, 8)
+                    .HasColumnType("numeric(11,8)")
+                    .HasDefaultValue(0m);
+
+                b.Property<int>("Population")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("integer")
+                    .HasDefaultValue(0);
+
+                b.Property<DateTimeOffset?>("UpdatedAt")
+                    .HasColumnType("timestamp with time zone");
+
+                b.Property<int>("UpdatedBy")
+                    .HasColumnType("integer");
+
+                b.HasKey("Id");
+
+                b.HasIndex("CapitalCityId");
+
+                b.HasIndex("Code")
+                    .IsUnique()
+                    .HasDatabaseName("IX_Regions_Code");
+
+                b.HasIndex("CountryId");
+
+                b.ToTable("regions", "public");
+            });
+
         modelBuilder.Entity("Ace.Geograpi.Infrastructure.Data.Entities.CityEntity", b =>
             {
                 b.HasOne("Ace.Geograpi.Infrastructure.Data.Entities.CountryEntity", "Country")
@@ -344,6 +447,24 @@ partial class GeograpiDbContextModelSnapshot : ModelSnapshot
                 b.Navigation("Continent");
             });
 
+        modelBuilder.Entity("Ace.Geograpi.Infrastructure.Data.Entities.RegionEntity", b =>
+            {
+                b.HasOne("Ace.Geograpi.Infrastructure.Data.Entities.CityEntity", "CapitalCity")
+                    .WithMany()
+                    .HasForeignKey("CapitalCityId")
+                    .OnDelete(DeleteBehavior.SetNull);
+
+                b.HasOne("Ace.Geograpi.Infrastructure.Data.Entities.CountryEntity", "Country")
+                    .WithMany("Regions")
+                    .HasForeignKey("CountryId")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired();
+
+                b.Navigation("CapitalCity");
+
+                b.Navigation("Country");
+            });
+
         modelBuilder.Entity("Ace.Geograpi.Infrastructure.Data.Entities.ContinentEntity", b =>
             {
                 b.Navigation("Countries");
@@ -352,6 +473,8 @@ partial class GeograpiDbContextModelSnapshot : ModelSnapshot
         modelBuilder.Entity("Ace.Geograpi.Infrastructure.Data.Entities.CountryEntity", b =>
             {
                 b.Navigation("Cities");
+
+                b.Navigation("Regions");
             });
 #pragma warning restore 612, 618
     }
