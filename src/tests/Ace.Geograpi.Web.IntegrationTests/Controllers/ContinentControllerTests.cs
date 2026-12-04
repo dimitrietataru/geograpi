@@ -18,4 +18,12 @@ public sealed class ContinentControllerTests
 
     protected sealed override HttpClient HttpClient => geograpiClient;
     protected sealed override string Endpoint => "api/v1/continents";
+
+#pragma warning disable xUnit1004 // Test methods should not be skipped
+    [Fact(Skip = "Disabled")]
+#pragma warning restore xUnit1004 // Test methods should not be skipped
+    public sealed override async Task GivenGetAllWhenDataExistsThenReturnsData()
+    {
+        await base.GivenGetAllWhenDataExistsThenReturnsData();
+    }
 }

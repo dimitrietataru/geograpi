@@ -144,4 +144,46 @@ internal sealed class FakeModel : AbstractDataFaker<FakeModel>
                     CityTypes.Capital | CityTypes.RegionCapital,
                     CityTypes.CapitalAlt | CityTypes.RegionCapital))
             .StrictMode(ensureRulesForAllProperties: false);
+
+    private Faker<RegionModel> FakeRegionModel =>
+        new Faker<RegionModel>(locale: LocaleCode)
+            .ConfigureCrudModelId()
+            .ConfigureAceModel()
+            .RuleFor(
+                region => region.CountryId,
+                f => f.Random.Int(min: 1))
+            .RuleFor(
+                region => region.CapitalCityId,
+                f => f.Random.Bool(weight: 0.9F) ? f.Random.Int(min: 1) : null)
+            .RuleFor(
+                region => region.Code,
+                f => f.Random.String2(length: 5))
+            .RuleFor(
+                region => region.CodeShort,
+                f => f.Random.String2(length: 2))
+            .RuleFor(
+                region => region.Name,
+                f => f.Random.String2(length: 10))
+            .RuleFor(
+                region => region.NameLocal,
+                f => f.Random.String2(length: 10))
+            .RuleFor(
+                region => region.NameLong,
+                f => f.Random.String2(length: 20))
+            .RuleFor(
+                region => region.Area,
+                f => Math.Round(f.Random.Double(min: 1, max: 100_000), 2))
+            .RuleFor(
+                region => region.Population,
+                f => f.Random.Int(min: 1_000, max: 40_000_000))
+            .RuleFor(
+                region => region.GoogleId,
+                f => f.Random.String2(length: 32))
+            .RuleFor(
+                region => region.PointLat,
+                f => f.Random.Decimal(min: -90, max: 90))
+            .RuleFor(
+                region => region.PointLng,
+                f => f.Random.Decimal(min: -180, max: 180))
+            .StrictMode(ensureRulesForAllProperties: false);
 }

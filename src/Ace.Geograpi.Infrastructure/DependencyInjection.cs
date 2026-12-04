@@ -101,14 +101,17 @@ public static class DependencyInjection
             config.AddProfile<ContinentMappingProfile>();
             config.AddProfile<CountryMappingProfile>();
             config.AddProfile<CityMappingProfile>();
+            config.AddProfile<RegionMappingProfile>();
 
             config.AddProfile<ContinentRootMappingProfile>();
             config.AddProfile<CountryRootMappingProfile>();
             config.AddProfile<CityRootMappingProfile>();
+            config.AddProfile<RegionRootMappingProfile>();
 
             config.AddProfile<ContinentExchangeMappingProfile>();
             config.AddProfile<CountryExchangeMappingProfile>();
             config.AddProfile<CityExchangeMappingProfile>();
+            config.AddProfile<RegionExchangeMappingProfile>();
         });
     }
 
@@ -117,5 +120,6 @@ public static class DependencyInjection
         services.AddScoped<IContinentRepository, ContinentRepository>();
         services.AddScoped<ICountryRepository, CountryRepository>();
         services.AddScoped<ICityRepository, CityRepository>();
+        services.AddScoped<IRegionRepository, RegionRepository>();
     }
 }

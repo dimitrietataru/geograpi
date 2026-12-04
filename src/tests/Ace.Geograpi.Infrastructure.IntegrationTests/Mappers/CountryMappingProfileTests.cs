@@ -34,6 +34,7 @@ public sealed class CountryMappingProfileTests
             model.CenterLat.Should().Be(entity.CenterLat);
             model.CenterLng.Should().Be(entity.CenterLng);
             model.Cities.Should().BeEmpty(because: "Cities are not mapped.");
+            model.Regions.Should().BeEmpty(because: "Regions are not mapped.");
 
             model.CreatedAt.Should().Be(entity.CreatedAt);
             model.CreatedBy.Should().Be(entity.CreatedBy);
@@ -63,6 +64,7 @@ public sealed class CountryMappingProfileTests
             entity.CenterLat.Should().Be(model.CenterLat);
             entity.CenterLng.Should().Be(model.CenterLng);
             entity.Cities.Should().BeEmpty(because: "Cities are not mapped.");
+            entity.Regions.Should().BeEmpty(because: "Regions are not mapped.");
             entity.Continent.Should().BeNull(because: "Continent is not mapped.");
 
             entity.CreatedAt.Should().BeNull();

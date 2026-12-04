@@ -16,4 +16,8 @@ public static class Constraints
     public const int CityNameMaxLength = 200;
     public const int CityNameLocalMaxLength = 200;
     public const int CityGoogleIdMaxLength = 100;
+
+    public const int RegionCodeMaxLength = 10;
+    public const int RegionNameMaxLength = 200;
+    public const int RegionGoogleIdMaxLength = 100;
 }

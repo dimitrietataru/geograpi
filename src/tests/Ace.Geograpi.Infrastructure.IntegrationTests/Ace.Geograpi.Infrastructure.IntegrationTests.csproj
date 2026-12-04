@@ -7,7 +7,7 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="AceCSharp.DataFaker" Version="3.0.0" />
+    <PackageReference Include="AceCSharp.DataFaker" Version="3.1.0" />
     <PackageReference Include="AceCSharp.StructuredAutoMapper.Abstractions.Test" Version="6.0.0" />
     <PackageReference Include="coverlet.MTP" Version="10.1.1" />
     <PackageReference Include="ReportGenerator" Version="5.6.1" GeneratePathProperty="true" />

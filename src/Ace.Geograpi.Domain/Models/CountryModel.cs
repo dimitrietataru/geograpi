@@ -77,4 +77,5 @@ public sealed class CountryModel : AceModel<int>
     public decimal CenterLng { get; set; }
 
     public IEnumerable<CityModel> Cities { get; set; } = new HashSet<CityModel>();
+    public IEnumerable<RegionModel> Regions { get; set; } = new HashSet<RegionModel>();
 }

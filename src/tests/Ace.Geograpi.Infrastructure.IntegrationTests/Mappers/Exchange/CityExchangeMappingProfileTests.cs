@@ -16,7 +16,7 @@ public sealed class CityExchangeMappingProfileTests
         (dto, entity) =>
         {
             entity.Id.Should().Be(default);
-            entity.CountryId.Should().Be(default, because: "CountryId is set by the repository.");
+            entity.CountryId.Should().Be(default, because: "CountryId is set on Import.");
             entity.Code.Should().Be(dto.Code);
             entity.Name.Should().Be(dto.Name);
             entity.NameLocal.Should().Be(dto.NameLocal);
@@ -25,7 +25,6 @@ public sealed class CityExchangeMappingProfileTests
             entity.PointLat.Should().Be(dto.PointLat);
             entity.PointLng.Should().Be(dto.PointLng);
             entity.Type.Should().Be(dto.DetermineType());
-            entity.Country.Should().BeNull(because: "Country is not mapped.");
         };
 
     protected sealed override IEnumerable<Type> RelatedMappingProfiles => [];

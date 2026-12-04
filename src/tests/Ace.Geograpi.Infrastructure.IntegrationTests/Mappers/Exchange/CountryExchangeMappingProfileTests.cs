@@ -16,6 +16,7 @@ public sealed class CountryExchangeMappingProfileTests
         (dto, entity) =>
         {
             entity.Id.Should().Be(default);
+            entity.ContinentId.Should().Be(default, because: "ContinentId is set on Import.");
             entity.Code.Should().Be(dto.Code);
             entity.CodeA3.Should().Be(dto.CodeA3);
             entity.Name.Should().Be(dto.Name);

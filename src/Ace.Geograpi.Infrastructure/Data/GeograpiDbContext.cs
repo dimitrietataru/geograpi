@@ -13,6 +13,7 @@ internal sealed class GeograpiDbContext : DbContext
     public DbSet<ContinentEntity> Continents { get; set; } = default!;
     public DbSet<CountryEntity> Countries { get; set; } = default!;
     public DbSet<CityEntity> Cities { get; set; } = default!;
+    public DbSet<RegionEntity> Regions { get; set; } = default!;
 
     protected sealed override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
     {
@@ -28,5 +29,6 @@ internal sealed class GeograpiDbContext : DbContext
         modelBuilder.ApplyConfiguration(ContinentConfiguration.Instance);
         modelBuilder.ApplyConfiguration(CountryConfiguration.Instance);
         modelBuilder.ApplyConfiguration(CityConfiguration.Instance);
+        modelBuilder.ApplyConfiguration(RegionConfiguration.Instance);
     }
 }

@@ -53,6 +53,9 @@ public sealed class CountryMappingProfile : TwoWayProfile<CountryEntity, Country
                 options => options.MapFrom(entity => entity.CenterLng))
             .ForMember(
                 model => model.Cities,
+                options => options.Ignore())
+            .ForMember(
+                model => model.Regions,
                 options => options.Ignore());
     }
 
@@ -103,10 +106,13 @@ public sealed class CountryMappingProfile : TwoWayProfile<CountryEntity, Country
                 entity => entity.CenterLng,
                 options => options.MapFrom(model => model.CenterLng))
             .ForMember(
+                entity => entity.Continent,
+                options => options.Ignore())
+            .ForMember(
                 entity => entity.Cities,
                 options => options.Ignore())
             .ForMember(
-                entity => entity.Continent,
+                entity => entity.Regions,
                 options => options.Ignore());
     }
 }

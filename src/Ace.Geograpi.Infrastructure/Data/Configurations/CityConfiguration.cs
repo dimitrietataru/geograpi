@@ -48,8 +48,7 @@ internal sealed class CityConfiguration : AceEntityConfiguration<CityEntity, int
         builder
             .Property(c => c.NameLocal)
             .IsRequired()
-            .HasMaxLength(Constraints.CityNameLocalMaxLength)
-            .HasDefaultValue(string.Empty);
+            .HasMaxLength(Constraints.CityNameLocalMaxLength);
 
         builder
             .Property(c => c.Population)

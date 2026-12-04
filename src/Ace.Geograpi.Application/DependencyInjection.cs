@@ -18,6 +18,7 @@ public static class DependencyInjection
         services.AddScoped<IContinentService, ContinentService>();
         services.AddScoped<ICountryService, CountryService>();
         services.AddScoped<ICityService, CityService>();
+        services.AddScoped<IRegionService, RegionService>();
     }
 
     private static void AddValidators(this IServiceCollection services)
@@ -25,5 +26,6 @@ public static class DependencyInjection
         services.AddTransient<IValidator<ContinentModel>, ContinentModelValidator>();
         services.AddTransient<IValidator<CountryModel>, CountryModelValidator>();
         services.AddTransient<IValidator<CityModel>, CityModelValidator>();
+        services.AddTransient<IValidator<RegionModel>, RegionModelValidator>();
     }
 }
