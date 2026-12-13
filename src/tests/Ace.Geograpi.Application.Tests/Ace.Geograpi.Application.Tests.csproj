@@ -7,10 +7,10 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="CatNip.Application.Test.XUnit" Version="5.0.0" />
+    <PackageReference Include="CatNip.Application.Test.XUnit" Version="5.0.1" />
     <PackageReference Include="coverlet.MTP" Version="10.1.1" />
-    <PackageReference Include="ReportGenerator" Version="5.6.1" GeneratePathProperty="true" />
-    <PackageReference Include="xunit.v3" Version="4.0.3" />
+    <PackageReference Include="ReportGenerator" Version="5.6.3" GeneratePathProperty="true" />
+    <PackageReference Include="xunit.v3" Version="4.0.4" />
   </ItemGroup>
 
   <ItemGroup>
