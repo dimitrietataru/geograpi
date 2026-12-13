@@ -582,6 +582,7 @@ dotnet_diagnostic.CA1513.severity = warning
 dotnet_diagnostic.CA1514.severity = warning
 dotnet_diagnostic.CA1515.severity = warning
 dotnet_diagnostic.CA1516.severity = suggestion
+dotnet_diagnostic.CA1517.severity = warning
 
 # Microsoft.CodeAnalysis.NetAnalyzers | Naming
 dotnet_diagnostic.CA1700.severity = suggestion
@@ -667,7 +668,9 @@ dotnet_diagnostic.CA1872.severity = warning
 dotnet_diagnostic.CA1873.severity = warning
 dotnet_diagnostic.CA1874.severity = warning
 dotnet_diagnostic.CA1875.severity = warning
+dotnet_diagnostic.CA1876.severity = warning
 dotnet_diagnostic.CA1877.severity = warning
+dotnet_diagnostic.CA1878.severity = none
 
 # Microsoft.CodeAnalysis.NetAnalyzers | SingleFile
 dotnet_diagnostic.IL3000.severity = suggestion
@@ -698,6 +701,8 @@ dotnet_diagnostic.CA2023.severity = warning
 dotnet_diagnostic.CA2024.severity = warning
 dotnet_diagnostic.CA2025.severity = warning
 dotnet_diagnostic.CA2026.severity = warning
+dotnet_diagnostic.CA2027.severity = warning
+dotnet_diagnostic.CA2028.severity = error
 
 # Microsoft.CodeAnalysis.NetAnalyzers | Security
 dotnet_diagnostic.CA2100.severity = warning
@@ -845,6 +850,8 @@ dotnet_diagnostic.CA2262.severity = warning
 dotnet_diagnostic.CA2263.severity = warning
 dotnet_diagnostic.CA2264.severity = warning
 dotnet_diagnostic.CA2265.severity = warning
+dotnet_diagnostic.CA2266.severity = warning
+dotnet_diagnostic.CA2267.severity = warning
 
 # Microsoft.CodeAnalysis Exceptions
 ## CA1002: Do not expose generic lists
