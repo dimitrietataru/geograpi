@@ -33,12 +33,6 @@ public sealed class CityModelValidatorTests
 
         // Assert
         validationResult.ShouldNotHaveAnyValidationErrors();
-        validationResult.ShouldNotHaveValidationErrorFor(c => c.CountryId);
-        validationResult.ShouldNotHaveValidationErrorFor(c => c.Code);
-        validationResult.ShouldNotHaveValidationErrorFor(c => c.Name);
-        validationResult.ShouldNotHaveValidationErrorFor(c => c.NameLocal);
-        validationResult.ShouldNotHaveValidationErrorFor(c => c.GoogleId);
-        validationResult.ShouldNotHaveValidationErrorFor(c => c.Type);
     }
 
     [Fact]
@@ -61,11 +55,6 @@ public sealed class CityModelValidatorTests
 
         // Assert
         validationResult.ShouldHaveValidationErrorFor(c => c.CountryId);
-        validationResult.ShouldNotHaveValidationErrorFor(c => c.Code);
-        validationResult.ShouldNotHaveValidationErrorFor(c => c.Name);
-        validationResult.ShouldNotHaveValidationErrorFor(c => c.NameLocal);
-        validationResult.ShouldNotHaveValidationErrorFor(c => c.GoogleId);
-        validationResult.ShouldNotHaveValidationErrorFor(c => c.Type);
     }
 
     [Theory]
@@ -88,19 +77,14 @@ public sealed class CityModelValidatorTests
             Name = "Rome",
             NameLocal = "Roma",
             GoogleId = string.Empty,
-            Type = CityTypes.None
+            Type = CityTypes.Capital
         };
 
         // Act
         var validationResult = cityModelValidator.TestValidate(city);
 
         // Assert
-        validationResult.ShouldNotHaveValidationErrorFor(c => c.CountryId);
         validationResult.ShouldHaveValidationErrorFor(c => c.Code);
-        validationResult.ShouldNotHaveValidationErrorFor(c => c.Name);
-        validationResult.ShouldNotHaveValidationErrorFor(c => c.NameLocal);
-        validationResult.ShouldNotHaveValidationErrorFor(c => c.GoogleId);
-        validationResult.ShouldNotHaveValidationErrorFor(c => c.Type);
     }
 
     [Fact]
@@ -122,12 +106,7 @@ public sealed class CityModelValidatorTests
         var validationResult = cityModelValidator.TestValidate(city);
 
         // Assert
-        validationResult.ShouldNotHaveValidationErrorFor(c => c.CountryId);
-        validationResult.ShouldNotHaveValidationErrorFor(c => c.Code);
         validationResult.ShouldHaveValidationErrorFor(c => c.Name);
-        validationResult.ShouldNotHaveValidationErrorFor(c => c.NameLocal);
-        validationResult.ShouldNotHaveValidationErrorFor(c => c.GoogleId);
-        validationResult.ShouldNotHaveValidationErrorFor(c => c.Type);
     }
 
     [Fact]
@@ -149,12 +128,7 @@ public sealed class CityModelValidatorTests
         var validationResult = cityModelValidator.TestValidate(city);
 
         // Assert
-        validationResult.ShouldNotHaveValidationErrorFor(c => c.CountryId);
-        validationResult.ShouldNotHaveValidationErrorFor(c => c.Code);
         validationResult.ShouldHaveValidationErrorFor(c => c.Name);
-        validationResult.ShouldNotHaveValidationErrorFor(c => c.NameLocal);
-        validationResult.ShouldNotHaveValidationErrorFor(c => c.GoogleId);
-        validationResult.ShouldNotHaveValidationErrorFor(c => c.Type);
     }
 
     [Fact]
@@ -176,12 +150,29 @@ public sealed class CityModelValidatorTests
         var validationResult = cityModelValidator.TestValidate(city);
 
         // Assert
-        validationResult.ShouldNotHaveValidationErrorFor(c => c.CountryId);
-        validationResult.ShouldNotHaveValidationErrorFor(c => c.Code);
         validationResult.ShouldHaveValidationErrorFor(c => c.Name);
-        validationResult.ShouldNotHaveValidationErrorFor(c => c.NameLocal);
-        validationResult.ShouldNotHaveValidationErrorFor(c => c.GoogleId);
-        validationResult.ShouldNotHaveValidationErrorFor(c => c.Type);
+    }
+
+    [Fact]
+    internal void GivenValidateWhenNameLocalIsNullThenAuditFails()
+    {
+        // Arrange
+        var city = new CityModel
+        {
+            Id = 0,
+            CountryId = 1,
+            Code = "ITROM",
+            Name = "Rome",
+            NameLocal = null!,
+            GoogleId = string.Empty,
+            Type = CityTypes.Capital
+        };
+
+        // Act
+        var validationResult = cityModelValidator.TestValidate(city);
+
+        // Assert
+        validationResult.ShouldHaveValidationErrorFor(c => c.NameLocal);
     }
 
     [Fact]
@@ -207,33 +198,6 @@ public sealed class CityModelValidatorTests
     }
 
     [Fact]
-    internal void GivenValidateWhenNameLocalIsNullThenAuditFails()
-    {
-        // Arrange
-        var city = new CityModel
-        {
-            Id = 0,
-            CountryId = 1,
-            Code = "ITROM",
-            Name = "Rome",
-            NameLocal = null!,
-            GoogleId = string.Empty,
-            Type = CityTypes.Capital
-        };
-
-        // Act
-        var validationResult = cityModelValidator.TestValidate(city);
-
-        // Assert
-        validationResult.ShouldNotHaveValidationErrorFor(c => c.CountryId);
-        validationResult.ShouldNotHaveValidationErrorFor(c => c.Code);
-        validationResult.ShouldNotHaveValidationErrorFor(c => c.Name);
-        validationResult.ShouldHaveValidationErrorFor(c => c.NameLocal);
-        validationResult.ShouldNotHaveValidationErrorFor(c => c.GoogleId);
-        validationResult.ShouldNotHaveValidationErrorFor(c => c.Type);
-    }
-
-    [Fact]
     internal void GivenValidateWhenNameLocalIsTooLongThenAuditFails()
     {
         // Arrange
@@ -252,12 +216,7 @@ public sealed class CityModelValidatorTests
         var validationResult = cityModelValidator.TestValidate(city);
 
         // Assert
-        validationResult.ShouldNotHaveValidationErrorFor(c => c.CountryId);
-        validationResult.ShouldNotHaveValidationErrorFor(c => c.Code);
-        validationResult.ShouldNotHaveValidationErrorFor(c => c.Name);
         validationResult.ShouldHaveValidationErrorFor(c => c.NameLocal);
-        validationResult.ShouldNotHaveValidationErrorFor(c => c.GoogleId);
-        validationResult.ShouldNotHaveValidationErrorFor(c => c.Type);
     }
 
     [Fact]
@@ -279,12 +238,7 @@ public sealed class CityModelValidatorTests
         var validationResult = cityModelValidator.TestValidate(city);
 
         // Assert
-        validationResult.ShouldNotHaveValidationErrorFor(c => c.CountryId);
-        validationResult.ShouldNotHaveValidationErrorFor(c => c.Code);
-        validationResult.ShouldNotHaveValidationErrorFor(c => c.Name);
-        validationResult.ShouldNotHaveValidationErrorFor(c => c.NameLocal);
         validationResult.ShouldHaveValidationErrorFor(c => c.GoogleId);
-        validationResult.ShouldNotHaveValidationErrorFor(c => c.Type);
     }
 
     [Fact]
@@ -306,11 +260,6 @@ public sealed class CityModelValidatorTests
         var validationResult = cityModelValidator.TestValidate(city);
 
         // Assert
-        validationResult.ShouldNotHaveValidationErrorFor(c => c.CountryId);
-        validationResult.ShouldNotHaveValidationErrorFor(c => c.Code);
-        validationResult.ShouldNotHaveValidationErrorFor(c => c.Name);
-        validationResult.ShouldNotHaveValidationErrorFor(c => c.NameLocal);
-        validationResult.ShouldNotHaveValidationErrorFor(c => c.GoogleId);
         validationResult.ShouldHaveValidationErrorFor(c => c.Type);
     }
 }

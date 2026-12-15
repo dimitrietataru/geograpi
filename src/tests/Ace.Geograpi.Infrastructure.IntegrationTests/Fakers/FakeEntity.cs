@@ -111,6 +111,9 @@ internal sealed class FakeEntity : AbstractDataFaker<FakeEntity>
                 country => country.Regions,
                 _ => FakeRegionEntity.GenerateBetween(1, 3))
             .RuleFor(
+                country => country.Places,
+                _ => FakePlaceEntity.GenerateBetween(1, 3))
+            .RuleFor(
                 country => country.Continent,
                 _ => default!)
             .StrictMode(ensureRulesForAllProperties: false);
@@ -203,5 +206,62 @@ internal sealed class FakeEntity : AbstractDataFaker<FakeEntity>
             .RuleFor(
                 region => region.CapitalCity,
                 _ => default)
+            .StrictMode(ensureRulesForAllProperties: false);
+
+    private Faker<PlaceEntity> FakePlaceEntity =>
+        new Faker<PlaceEntity>(locale: LocaleCode)
+            .ConfigureCrudEntityId()
+            .ConfigureAceEntity()
+            .RuleFor(
+                place => place.CountryId,
+                f => f.Random.Int(min: 1))
+            .RuleFor(
+                place => place.Code,
+                f => f.Random.String2(length: 12))
+            .RuleFor(
+                place => place.Name,
+                f => f.Random.String2(length: 10))
+            .RuleFor(
+                place => place.NameDisplay,
+                f => f.Random.String2(length: 20))
+            .RuleFor(
+                place => place.Address,
+                f => f.Random.String2(length: 30))
+            .RuleFor(
+                place => place.GoogleId,
+                f => f.Random.String2(length: 32))
+            .RuleFor(
+                place => place.PointLat,
+                f => f.Random.Decimal(min: -90, max: 90))
+            .RuleFor(
+                place => place.PointLng,
+                f => f.Random.Decimal(min: -180, max: 180))
+            .RuleFor(
+                place => place.Altitude,
+                f => Math.Round(f.Random.Decimal(min: -500, max: 8_000), 2))
+            .RuleFor(
+                place => place.Rating,
+                f => Math.Round(f.Random.Decimal(min: 3, max: 5), 1))
+            .RuleFor(
+                place => place.RatingCount,
+                f => f.Random.Int(min: 0, max: 1_000_000))
+            .RuleFor(
+                place => place.GlobalRating,
+                f => Math.Round(f.Random.Decimal(min: 0, max: 100), 3))
+            .RuleFor(
+                place => place.LocalRating,
+                f => Math.Round(f.Random.Decimal(min: 0, max: 100), 3))
+            .RuleFor(
+                place => place.Type,
+                f => f.PickRandom<PlaceTypes>())
+            .RuleFor(
+                place => place.Category,
+                f => f.PickRandom<PlaceCategories>())
+            .RuleFor(
+                place => place.Feature,
+                f => f.PickRandom<PlaceFeature>())
+            .RuleFor(
+                place => place.Country,
+                _ => default!)
             .StrictMode(ensureRulesForAllProperties: false);
 }

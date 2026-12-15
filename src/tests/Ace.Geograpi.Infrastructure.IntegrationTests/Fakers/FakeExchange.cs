@@ -1,5 +1,6 @@
 using Ace.CSharp.DataFaker;
 using Ace.Geograpi.Domain.ImportExport.Dtos;
+using Ace.Geograpi.Domain.Symbols;
 using Ace.Geograpi.Domain.Symbols.Data;
 
 namespace Ace.Geograpi.Infrastructure.IntegrationTests.Fakers;
@@ -191,5 +192,75 @@ public sealed class FakeExchange : AbstractDataFaker<FakeExchange>
             .RuleFor(
                 dto => dto.PointLng,
                 f => f.Random.Decimal(min: -180, max: 180))
+            .StrictMode(ensureRulesForAllProperties: true);
+
+    private Faker<PlaceExchangeDto> FakePlaceExchangeDto =>
+        new Faker<PlaceExchangeDto>(locale: LocaleCode)
+            .RuleFor(
+                dto => dto.RowNumber,
+                f => f.Random.Int(min: 1, max: 100))
+            .RuleFor(
+                dto => dto.CountryCode,
+                f => f.Random.String2(length: 2))
+            .RuleFor(
+                dto => dto.Code,
+                f => f.Random.String2(length: 11))
+            .RuleFor(
+                dto => dto.Name,
+                f => f.Random.String2(length: 10))
+            .RuleFor(
+                dto => dto.NameDisplay,
+                f => f.Random.String2(length: 20))
+            .RuleFor(
+                dto => dto.Address,
+                f => f.Random.String2(length: 30))
+            .RuleFor(
+                dto => dto.GoogleId,
+                f => f.Random.String2(length: 32))
+            .RuleFor(
+                dto => dto.PointLat,
+                f => f.Random.Decimal(min: -90, max: 90))
+            .RuleFor(
+                dto => dto.PointLng,
+                f => f.Random.Decimal(min: -180, max: 180))
+            .RuleFor(
+                dto => dto.Altitude,
+                f => Math.Round(f.Random.Decimal(min: -400, max: 8_000), 2))
+            .RuleFor(
+                dto => dto.Rating,
+                f => Math.Round(f.Random.Decimal(min: 1, max: 5), 1))
+            .RuleFor(
+                dto => dto.RatingCount,
+                f => f.Random.Int(min: 0, max: 1_000_000))
+            .RuleFor(
+                dto => dto.GlobalRating,
+                f => f.Random.Decimal(min: 0, max: 100))
+            .RuleFor(
+                dto => dto.LocalRating,
+                f => f.Random.Decimal(min: 0, max: 100))
+            .RuleFor(
+                dto => dto.IsCulture,
+                f => f.Random.Bool())
+            .RuleFor(
+                dto => dto.IsNature,
+                f => f.Random.Bool())
+            .RuleFor(
+                dto => dto.IsUrban,
+                f => f.Random.Bool())
+            .RuleFor(
+                dto => dto.IsLeisure,
+                f => f.Random.Bool())
+            .RuleFor(
+                dto => dto.Category,
+                f => f.PickRandom<PlaceCategories>())
+            .RuleFor(
+                dto => dto.IsLandmark,
+                f => f.Random.Bool())
+            .RuleFor(
+                dto => dto.IsUnesco,
+                f => f.Random.Bool())
+            .RuleFor(
+                dto => dto.IsPeak,
+                f => f.Random.Bool())
             .StrictMode(ensureRulesForAllProperties: true);
 }

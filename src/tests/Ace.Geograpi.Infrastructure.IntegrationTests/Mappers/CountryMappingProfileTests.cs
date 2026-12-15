@@ -65,6 +65,7 @@ public sealed class CountryMappingProfileTests
             entity.CenterLng.Should().Be(model.CenterLng);
             entity.Cities.Should().BeEmpty(because: "Cities are not mapped.");
             entity.Regions.Should().BeEmpty(because: "Regions are not mapped.");
+            entity.Places.Should().BeEmpty(because: "Places are not mapped.");
             entity.Continent.Should().BeNull(because: "Continent is not mapped.");
 
             entity.CreatedAt.Should().BeNull();
