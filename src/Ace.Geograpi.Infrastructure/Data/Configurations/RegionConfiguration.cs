@@ -107,6 +107,6 @@ internal sealed class RegionConfiguration : AceEntityConfiguration<RegionEntity,
         builder
             .HasIndex(r => r.Code)
             .IsUnique()
-            .HasDatabaseName("IX_Regions_Code");
+            .HasDatabaseName("ix_app_regions_code");
     }
 }

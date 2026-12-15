@@ -36,13 +36,15 @@ public static class DependencyInjection
     {
         services.AddDbContext<GeograpiDbContext>(options =>
         {
-            options.UseNpgsql(
-                configuration.GetConnectionString("Database"),
-                npgsqlOptions =>
-                {
-                    npgsqlOptions.MigrationsAssembly("Ace.Geograpi.Infrastructure");
-                    ////npgsqlOptions.EnableRetryOnFailure();
-                });
+            options
+                .UseNpgsql(
+                    configuration.GetConnectionString("Database"),
+                    npgsqlOptions =>
+                    {
+                        npgsqlOptions.MigrationsAssembly("Ace.Geograpi.Infrastructure");
+                        ////npgsqlOptions.EnableRetryOnFailure();
+                    })
+                .UseSnakeCaseNamingConvention();
 
             if (env.IsDevelopment())
             {

@@ -86,6 +86,6 @@ internal sealed class CityConfiguration : AceEntityConfiguration<CityEntity, int
         builder
             .HasIndex(c => c.Code)
             .IsUnique()
-            .HasDatabaseName("IX_Cities_Code");
+            .HasDatabaseName("ix_app_cities_code");
     }
 }

@@ -37,9 +37,11 @@ public sealed class WebIntegrationTestFactory : WebApplicationFactory<Program>, 
 
                 services.AddDbContext<GeograpiDbContext>(options =>
                 {
-                    options.UseNpgsql(
-                        dbContainer.GetConnectionString(),
-                        npgsqlOptions => npgsqlOptions.MigrationsAssembly("Ace.Geograpi.Infrastructure"));
+                    options
+                        .UseNpgsql(
+                            dbContainer.GetConnectionString(),
+                            npgsqlOptions => npgsqlOptions.MigrationsAssembly("Ace.Geograpi.Infrastructure"))
+                        .UseSnakeCaseNamingConvention();
                 });
             });
     }

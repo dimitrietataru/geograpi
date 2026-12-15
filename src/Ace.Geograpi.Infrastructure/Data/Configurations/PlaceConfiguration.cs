@@ -126,6 +126,6 @@ internal sealed class PlaceConfiguration : AceEntityConfiguration<PlaceEntity, i
         builder
             .HasIndex(p => p.Code)
             .IsUnique()
-            .HasDatabaseName("IX_Places_Code");
+            .HasDatabaseName("ix_app_places_code");
     }
 }
