@@ -6,4 +6,5 @@ internal static class TableNames
     public const string Country = "countries";
     public const string City = "cities";
     public const string Region = "regions";
+    public const string Place = "places";
 }

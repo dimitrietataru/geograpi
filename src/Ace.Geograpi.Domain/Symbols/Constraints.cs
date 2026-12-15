@@ -20,4 +20,9 @@ public static class Constraints
     public const int RegionCodeMaxLength = 10;
     public const int RegionNameMaxLength = 200;
     public const int RegionGoogleIdMaxLength = 100;
+
+    public const int PlaceCodeMaxLength = 16;
+    public const int PlaceNameMaxLength = 200;
+    public const int PlaceAddressMaxLength = 200;
+    public const int PlaceGoogleIdMaxLength = 100;
 }

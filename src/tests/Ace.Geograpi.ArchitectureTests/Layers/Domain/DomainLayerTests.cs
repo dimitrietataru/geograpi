@@ -7,8 +7,11 @@ public sealed class DomainLayerTests : ArchUnitNetBase
 {
     private readonly IReadOnlyCollection<string?> allowedExceptions = [
         typeof(Geograpi.Domain.IDomainMarker).FullName,
-        typeof(Geograpi.Domain.Symbols.CityTypes).FullName,
         typeof(Geograpi.Domain.Symbols.Constraints).FullName,
+        typeof(Geograpi.Domain.Symbols.CityTypes).FullName,
+        typeof(Geograpi.Domain.Symbols.PlaceCategories).FullName,
+        typeof(Geograpi.Domain.Symbols.PlaceFeature).FullName,
+        typeof(Geograpi.Domain.Symbols.PlaceTypes).FullName,
         typeof(Geograpi.Domain.Symbols.Data.ContinentCode).FullName,
         typeof(Geograpi.Domain.Symbols.Data.ContinentName).FullName
     ];

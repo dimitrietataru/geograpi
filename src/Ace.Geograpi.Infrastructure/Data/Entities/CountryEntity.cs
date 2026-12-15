@@ -28,4 +28,5 @@ public sealed class CountryEntity : AceEntity<int>
     public ContinentEntity Continent { get; set; } = default!;
     public IEnumerable<CityEntity> Cities { get; set; } = new HashSet<CityEntity>();
     public IEnumerable<RegionEntity> Regions { get; set; } = new HashSet<RegionEntity>();
+    public IEnumerable<PlaceEntity> Places { get; set; } = new HashSet<PlaceEntity>();
 }

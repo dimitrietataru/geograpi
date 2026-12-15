@@ -113,6 +113,9 @@ public sealed class CountryMappingProfile : TwoWayProfile<CountryEntity, Country
                 options => options.Ignore())
             .ForMember(
                 entity => entity.Regions,
+                options => options.Ignore())
+            .ForMember(
+                entity => entity.Places,
                 options => options.Ignore());
     }
 }
