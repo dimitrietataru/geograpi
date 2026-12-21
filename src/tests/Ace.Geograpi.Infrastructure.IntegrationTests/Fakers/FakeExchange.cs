@@ -260,6 +260,9 @@ public sealed class FakeExchange : AbstractDataFaker<FakeExchange>
                 dto => dto.IsUnesco,
                 f => f.Random.Bool())
             .RuleFor(
+                dto => dto.IsNationalPark,
+                f => f.Random.Bool())
+            .RuleFor(
                 dto => dto.IsPeak,
                 f => f.Random.Bool())
             .StrictMode(ensureRulesForAllProperties: true);

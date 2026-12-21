@@ -37,6 +37,7 @@ public sealed class PlaceExchangeDto : ICsvMappable, IExcelMappable
     public bool IsLandmark { get; set; }
     public bool IsUnesco { get; set; }
     public bool IsPeak { get; set; }
+    public bool IsNationalPark { get; set; }
 
     public PlaceTypes DetermineType()
     {
@@ -50,6 +51,7 @@ public sealed class PlaceExchangeDto : ICsvMappable, IExcelMappable
     {
         return (IsLandmark ? PlaceFeature.Landmark : PlaceFeature.None)
             | (IsUnesco ? PlaceFeature.Unesco : PlaceFeature.None)
-            | (IsPeak ? PlaceFeature.Peak : PlaceFeature.None);
+            | (IsPeak ? PlaceFeature.Peak : PlaceFeature.None)
+            | (IsNationalPark ? PlaceFeature.NationalPark : PlaceFeature.None);
     }
 }

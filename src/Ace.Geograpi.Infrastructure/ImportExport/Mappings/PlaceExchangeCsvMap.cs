@@ -34,6 +34,7 @@ internal sealed class PlaceExchangeCsvMap : AceCsvMap<PlaceExchangeDto>
         Map(p => p.Category).Convert(args => args.Row.GetField("Category").ToCategory());
         Map(p => p.IsLandmark).Convert(args => !string.IsNullOrWhiteSpace(args.Row.GetField("Landmark")));
         Map(p => p.IsUnesco).Convert(args => !string.IsNullOrWhiteSpace(args.Row.GetField("Unesco")));
+        Map(p => p.IsNationalPark).Convert(args => !string.IsNullOrWhiteSpace(args.Row.GetField("NP")));
         Map(p => p.IsPeak).Convert(args => !string.IsNullOrWhiteSpace(args.Row.GetField("Peak")));
     }
 }

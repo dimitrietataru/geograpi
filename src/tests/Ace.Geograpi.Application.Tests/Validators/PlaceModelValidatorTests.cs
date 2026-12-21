@@ -381,7 +381,7 @@ public sealed class PlaceModelValidatorTests
             GoogleId = string.Empty,
             Type = PlaceTypes.Culture,
             Category = PlaceCategories.Castle,
-            Feature = (PlaceFeature)(1 << 3)
+            Feature = (PlaceFeature)(1 << 4)
         };
 
         // Act

@@ -33,6 +33,7 @@ internal sealed class PlaceExchangeExcelMap : AceExcelMap<PlaceExchangeDto>
             Category = row.Cell(headers["Category"]).GetString().Trim().ToCategory(),
             IsLandmark = !string.IsNullOrWhiteSpace(row.Cell(headers["Landmark"]).GetString().Trim()),
             IsUnesco = !string.IsNullOrWhiteSpace(row.Cell(headers["Unesco"]).GetString().Trim()),
+            IsNationalPark = !string.IsNullOrWhiteSpace(row.Cell(headers["NP"]).GetString().Trim()),
             IsPeak = !string.IsNullOrWhiteSpace(row.Cell(headers["Peak"]).GetString().Trim()),
         };
     }
